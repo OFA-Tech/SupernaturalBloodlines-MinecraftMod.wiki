@@ -37,6 +37,17 @@ Since the turning (above), the quick routes no longer hand out a full vampire. I
 - Vampires who joined before this update are **not** Ghouls.
 
 **Biting a vampire** never feeds you and costs you 1 point of your own blood (config `bite_vampire_cost`).
+## The Ripper gene
+
+Some vampires carry a hidden **Ripper gene**, as Stefan and his mother Lily do in the show. It is passed down the sire line, it sleeps until the carrier's first feed on a human, and then it is a curse with a gift.
+
+- **Who can carry it:** a plain vampire, an Augustine, a heretic, a hybrid or a tribrid. **Never an Original or an Original hybrid**, who neither carry nor pass it. It is rolled **once**, when you turn: **5%**, or **50%** when your sire carries it (an Original or a creature as sire counts as 5%; a Ripper sire never lowers the odds, so if an admin sets the base chance higher than the sire chance, the higher one is used). A cure and a new turning do not roll again. Changeable in [Configuration](Configuration).
+- **Waking:** your **first feed on a human** (a villager, a trader, a hunter, a player) after turning wakes it. Drinking a bottle never does.
+- **While it is awake,** every feed on a human drains the victim **completely** (they die) and gives you **Strength I for 10 seconds**. When the Strength ends comes **Remorse**: Weakness I and Slowness I for **60 seconds** (leaving the game does not skip it). Your Strength and Remorse show no particles, so nobody can read the gene off you. A held bite is **one** feed: the drain, the Strength and the Remorse happen once, however many sips the bite has. You cannot stop half way. A **player** is only brought down to 30% of their health when PvP is off, and is never killed that way; with PvP on they are drained whole.
+- **Keeping it down:** **three in-game days of feeding only on animals** suppress it, so a human feed is an ordinary one (the whole bite, not just its first sip). Any feed on a human starts the count again.
+- **Finding out:** your own message when it wakes (it names the gene and says that only animal blood calms it); the [Rite of Revelation](Rites#rite-of-revelation) tells you whether you carry it; a [Hunter of the Five's](Hunters-Of-The-Five#instinct) prey sense that picks you up tells **you**, once. Nobody else is told, ever: not the hunter, not a pack, not the caster of a rite, and it is not shown on the Bloodline page.
+- If you are cured or leave the vampires it falls asleep again (you keep the gene). Switching the setting or the species part off stops all of it and keeps what you carry.
+
 ## Clans
 A vampire-like leader (a vampire, an Original, an Augustine, a vampire-siphoner) leads a **clan**: Night Walkers and Day Walkers, shared feeding, a sire-line bonus and the Charter. See [Groups](Groups#clans). An Original who leads or joins a clan is a name like any other: nothing shows what they are.
 
@@ -62,14 +73,14 @@ Without Werewolves this still works. The result is the vampire faction plus the 
 - **Lethal damage does not kill you**, unless it is from a **White Oak** weapon, the void, or `/kill`:
   - A vampire Original goes into **Vampirism's own dying state** (the *Give up / Wait* screen).
   - An Original **hybrid** goes into this mod's own **downed** state: 30 seconds on the ground, unable to move or act, then back up at half health. A screen offers **Give up** or **Wait**.
-- You can make **Original's Blood** ([Rite of Original's Blood](Rites#species-and-cures)): a glass bottle on a small circle, 1000 power. Only Originals can do it; for anyone else the bottle comes back and the caster sees "Only an Original can do this." If someone else stands on the centre they must agree by **sneaking**: without that the caster only sees "The rite would change nothing." (the same for an Original and for anyone else, so the rite never tells who is an Original), and the one on the centre is asked to sneak.
+- You can make **Vampire Blood** that names you ([Rite of Original's Blood](Rites#species-and-cures)): a glass bottle on a small circle, 1000 power. Only Originals can do it; for anyone else the bottle comes back and the caster sees "Only an Original can do this." If someone else stands on the centre they must agree by **sneaking**: without that the caster only sees "The rite would change nothing." (the same for an Original and for anyone else, so the rite never tells who is an Original), and the one on the centre is asked to sneak.
 - You can compel villagers and lesser vampires, and call your sired. See [Sirelines](Sirelines).
 - With the Tensura part: skills `blood_mist`, `drain`, `charm`, `self_regeneration`, +20% max magicule, and **undead** treatment. See [Tensura integration](Tensura-Integration#the-species-layer-part-species_tensura).
 - Tensura apex race: **Primordial Vampire** (needs saint tier or higher, 2,000,000 EP).
 
-### Original's Blood and hybrids
+### Vampire Blood
 
-Drinking Original's Blood gives the `Original's Blood` effect (5 minutes). A **werewolf** who **dies** with that effect starts the **hybrid transition**. The last Original's Blood a player drank before dying decides who becomes their sire. A second dose does nothing. See [Hybrids](Hybrids-And-Original-Hybrids#the-transition).
+There is one bottle, **Vampire Blood**, and its tooltip is only its name: nothing on it says whose blood it is or what kind (an Original's bottle looks like any other). What a drink does depends on who drinks it and on what the blood is. A **human** is marked with vampire blood (if they die within 5 minutes they start the turning); an Original's or an Original hybrid's blood also gives the `Original's Blood` effect (5 minutes) and the last one drunk before dying decides who becomes their sire. A human **already in the turning** is refused every vampire blood ("The turning already has you."). A **werewolf** who drinks Original-hybrid blood (any Original's, with `hybrid_transition_blood = original`) and **dies** starts the **hybrid transition**; any other bottle is used up and does nothing to them. A vampire or hunter keeps the bottle, and a refusal always says the same thing, whatever the blood. A bottle of a hybrid kind (hybrid, Original hybrid, tribrid) also cures werewolf venom. If the Original's line is dead (Klaus after white oak) the blood only cures, and says it has gone still. A second dose does nothing. With Vampirism installed its **vampire blood bottle** counts as common vampire blood, and its **blood bottle**, when it holds blood, counts as human blood (it finishes the turning and feeds a hybrid's thirst). See [Hybrids](Hybrids-And-Original-Hybrids#the-transition).
 
 ### How to kill an Original
 

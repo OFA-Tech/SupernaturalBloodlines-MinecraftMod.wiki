@@ -149,7 +149,7 @@ When someone is sired (see [Sirelines](Sirelines)), the sire becomes the **Tensu
 
 To remove the links cleanly: set `sire_subordinate_link_enabled=false`, have everyone log in once, **then** disable the part. With the part off nothing runs and the links stay.
 
-**Config mismatch (known gap):** if `apex_evolutions_enabled` is on for a client and off for the server, the client shows the apex race and the **server silently refuses the pick**. Nothing is logged (telling the refusal apart needs a fourth mixin, over the budget). Keep the config equal.
+**Client and server agree:** the server sends its `apex_evolutions_enabled` (with `layers` and `undead_treatment_enabled`) to every client on join and on every save, so the evolution screen offers the apex race exactly when the server accepts it.
 
 ## Werewolf rank skills
 
@@ -185,3 +185,6 @@ Tensura's vampire line (`vampire`, `vampire_overcomer`, `vampire_lord`, `divine_
 - Mastery of a dormant layer skill is lost (see above).
 - No race icon for the apex races.
 - Not played in a real client yet: the evolution screen offer, the automatic sire naming at a real login, and Alpha rank skills in the skill list. See [Known limits](Known-Limits).
+
+## Coven subordinates (plan 20e)
+A Tensura subordinate of a coven member joins the coven by itself when its entity type is in the tag `supernaturalbloodlines:coven_subordinates` (empty by default; the vanilla witch and anything from Enchanted never count, whatever a data pack says). A pack still takes every subordinate; a clan and a brotherhood take none, and release any they had bound as pack NPCs. A coven subordinate standing in a circle beside its linked owner adds to the circle's size, up to `circle_npcs_per_member`. Switch off with `coven_npcs_enabled`.

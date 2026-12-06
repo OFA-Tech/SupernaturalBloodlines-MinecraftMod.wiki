@@ -4,6 +4,8 @@ Things that **don't work the way you may expect**, or are **not finished or not 
 
 ## Not possible
 
+- **The Ripper's animal diet is easy to meet.** One feed on an animal after the last human feed, and then three in-game days without feeding on a human, count as the diet (a zombie counts as an animal too). The two chances (5% and 50%) are guesses, not the show's.
+
 - **Infinity Stones: his wheel's favourites are gone while our wheel carries his powers.** His wheel key is covered, so his favourites (H, then 1 to 4) and his quick tap go with it. Our wheel's own quick tap repeats the last power you used (a stone power too); stone powers cannot be put in our slots. Turn off `infinity_compat_enabled` to get his wheel and favourites back.
 - **Infinity Stones: turning off `soul.regen` clears every effect.** The Reality/Soul power `soul.regen` ends with `effect clear @s`, which also removes Vampirism's and Werewolves' rage, our buffs and any potion the player had. It is Infinity Stones' own power: our no-stacking rule cannot prevent it and the wheel shows no warning. A bug report for his mod is in `docs/superpowers/research/infinity-soul-regen-bug-report.md`; we do not change his mod.
 
@@ -12,7 +14,6 @@ Things that **don't work the way you may expect**, or are **not finished or not 
 - **The rites are sealed in the book, not hidden from the files.** Every rite's name and text is in the mod's client files (the same jar every client has), so a player who unpacks it can read the rite entries and circles. The lock is for play, not secrecy. Lore items (grimoires, Torn Pages) can be handed from one player to another, and JEI lists Enchanted's rites as Enchanted does; both are left alone.
 
 - **Born werewolves can't unlock the four-legged form 5 levels sooner (R90).** Werewolves has no unlock for that form that a player can reach, so there is nothing to move. The "beast" form covers both beasts. A born wolf still gets half the forced full-moon shifts.
-- **Enchanted garlic does not hurt vampires.** It only counts as garlic in recipes and the cauldron colour. The garlic crop and the diffusers use Vampirism's own block, not the tag.
 - **A Werewolves bite does not burn on vervain, and is not a source of blood thirst** or "other blood" in the hybrid transition: Werewolves gives no hook for it.
 - **Tensura skills on a sired player:** Starved and Usurper don't check for subordinates, so a sire can drain or rob a sired player.
 - **Mastery of a layer skill is lost** when the species goes and comes back (the skill is forgotten and learned fresh). Same for rank skills.
@@ -25,7 +26,6 @@ Things that **don't work the way you may expect**, or are **not finished or not 
 ## Rites, rollbacks and configs
 
 - **Rolling back forgets severances.** An older build doesn't know them, so severed bonds come back. Reset apex-race players first (see [For server owners](For-Server-Owners#removing-the-mod-or-tensura)).
-- **The apex pick is refused silently on a config mismatch.** If `apex_evolutions_enabled` is on for the client and off for the server, the client shows the apex race and the server refuses the pick with nothing logged. Keep the config equal.
 - **Severance has no consent check**, and a new sire replaces the old one (the tree follows the new sire, and the line is whatever the new sire's is).
 - **Taglock rites need the owner online or loaded.** The Rite of Doppelgänger Blood and the Rite of Revelation read the owner's genes from the live player or villager, so a taglock of an offline player or of an unloaded villager is refused ("The taglock's owner must be nearby or online.") and its ingredients come back. A player's genes are stored in their save, which is not read while they are away.
 - **The Vampire Compass forgets its target when it is not held** (inventory, dropped, in a container you closed). A compass put in an item frame or a hopper line is not emptied, and one saved in a chest by an older version keeps its last target until a player carries it.
@@ -74,8 +74,8 @@ Automated tests cover the rules, but these still need a person with a real clien
 
 - Every rite at a real chalk circle and altar (item matching, entity sacrifice), the Rite of Severance with its real ingredients, and the Sire's Blood tooltip and models. Poppets at a real spinning wheel.
 - **A real Tensura soul attack against a bound Spirit Poppet** (a release blocker; the tests only use hand-dealt soul damage).
-- **The Resurrection Ring in an Accessories slot** (the OFA pack): the charge may be taken from a copy, in which case the ring would keep reviving. Die to a supernatural three times and see the ring empty. **Do not rely on it before this is checked.** The three rings through Accessories' Curios layer, in general, are unverified.
-- The two-client playthrough: Original, Original's Blood, a werewolf friend turned hybrid, Original hybrid, witch, tribrid.
+- **The rings in an Accessories slot** (the OFA pack) are read through Accessories' own API, and the Resurrection Ring's charge is taken from the ring in the slot (a GameTest pins it). Not yet checked in a real client of the pack. On an Accessories build whose API differs, the log warns once at startup, and the warning says when charges may not be kept.
+- The two-client playthrough: Original, Vampire Blood, a werewolf friend turned hybrid, Original hybrid, witch, tribrid.
 - A pack of 1 Alpha and 3 Betas: bonus and Regeneration, the roar (buff, submit, eye glow seen by the other client), the eyes.
 - The eclipse sky: `/supernaturalbloodlines debug eclipse start` with a real werewolf.
 - The forced shift on a real full moon; the downed screen; rite entity consumption.
@@ -146,9 +146,18 @@ If you find something that behaves differently from this wiki, please [open an i
 
 - **Wards:** a ward turns away by position (a push, then a move out after `ward_expel_seconds`); somebody who is already inside with the ward off keeps their place. A door ward guards one door cell: a wall, a window or a hole is not guarded. With `ward_expel_on_revoke` off, the grace for somebody already inside is in memory and a restart ends it. An owner who turns while offline keeps the ward until their next login.
 - **The locator** points at the middle of a square, never the spot, and needs the species part. The one looked for hears "Somebody is looking for you." only if they are online when it starts, and that it ended only if they are online at the end (a restart forgets the end).
+- **Vampire Blood art** (the item and the give_blood icon) is a placeholder until the owner approves new art. A client can tell a sealed bottle from an unsealed one (they do not stack), never the kind. Vampire Blood needs Vampirism and Enchanted (the species part): without them it is not there, and Vampirism's own bottles work as Vampirism made them.
 
 
 
 ## Brotherhood
 
-A member who does not fit can stay but receives no perks. Type-specific joining is not part of 20d. The attack bonus display reflects the most recent hub snapshot, and a Potential is a roster label, not another rank. The map and ring use placeholder art; the Cure road and Mikael's call are not implemented here. After a rollback to a 20c jar (hub protocol 18), timed Hunter's Curses no longer expire by themselves.
+A member who does not fit can stay but receives no perks. Who may join a group is decided by its types (see the multi-type section below). The attack bonus display reflects the most recent hub snapshot, and a Potential is a roster label, not another rank. The map and ring use placeholder art; the Cure road and Mikael's call are not implemented here. After a rollback to a 20c jar (hub protocol 18), timed Hunter's Curses no longer expire by themselves.
+
+## Multi-type groups (plan 20e)
+- Accepted-versus-refused is the one signal a probe can read from a join; the full type set is shown to members only.
+- Only Ascension's Bloodfiends are read as vampire-like for groups; no Tensura werewolf race is read as werewolf-like.
+- A subordinate counts in a circle only beside its linked owner, only in a circle of at least two players, and one that walks off after the rite starts still counts.
+- The coven tag (`coven_subordinates`) is empty by default, so no subordinate joins a coven until a server or pack fills it.
+- `group challenge <player>` names a player called "accept" or "decline" as the command words, not a player.
+- The release grace is kept in memory: a restart starts it again.

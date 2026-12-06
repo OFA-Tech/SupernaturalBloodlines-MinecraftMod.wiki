@@ -51,7 +51,7 @@ So switching **vampirism_enchanted** off also turns off **species**, **species_t
 ## vampirism_enchanted
 
 - **Config key:** `vampirismEnchanted`. **Mods:** Vampirism, Enchanted. Werewolves optional.
-- **Does:** altar power from Vampirism and Werewolves plants; Enchanted garlic works in Vampirism recipes; Rites of Cleansing Blood, the Silver Moon and Blood Offering; Blood Stone; Sun and Silver Poppets; wolfsbane conversion recipes; blood values for Enchanted mobs. It also holds the **faction rite** engine other parts use. See [Enchanted integration](Enchanted-Integration).
+- **Does:** altar power from Vampirism and Werewolves plants; Enchanted garlic works in Vampirism recipes and a grown Enchanted garlic crop hurts vampires; Rites of Cleansing Blood, the Silver Moon and Blood Offering; Blood Stone; Sun and Silver Poppets; wolfsbane conversion recipes; blood values for Enchanted mobs. It also holds the **faction rite** engine other parts use. See [Enchanted integration](Enchanted-Integration).
 - **Mixins:** none. **Config file:** none.
 - **Off:** turns off **species**, **species_tensura** and **artifacts** as well. Blood Stone and the poppets vanish from worlds.
 
@@ -140,3 +140,14 @@ The mod has **11 mixins** in 5 configs (a budget of 3 per part, each `require = 
 | hud | `VampireRaceFeedMixin` | Tensura `VampireRace.onActivateAbility` (one `needsFood()` call) | a thirsty healthy vampire can use the race feed (`tensura_feed_fills_blood`) |
 
 If another mod you use also patches these methods, tell us (see [Troubleshooting](Troubleshooting)).
+
+## Vampire Blood: what each mod set gets
+
+| Set | Gets |
+|---|---|
+| none, Tensura, Enchanted (alone) | Nothing of this: the species part is off. Old blood stacks are dropped on load, as for any item of an absent part. No error. |
+| Vampirism (alone) | Species part off (it needs Enchanted): Vampirism's bottles work as Vampirism made them. |
+| Vampirism + Enchanted | Vampire Blood, the turning, Bottle my blood, force-feed, the Rite of Original's Blood, the Locator, the cure for venom given by command. No transition, no thirst, no Hybrid's Blood rite (they need Werewolves). |
+| Vampirism + Werewolves | Species part off (it needs Enchanted): as "Vampirism". |
+| Vampirism + Werewolves + Enchanted (and everything) | Everything: transitions, tribrids, thirst, the Hybrid's Blood rite, the Rite of the Moon, Klaus (the bosses part also needs GeckoLib). |
+| Species part off | No item, no alias and no legacy item; the bosses part (which needs the species part) is off too. |

@@ -26,9 +26,11 @@ Switch a part off to keep it disabled even when its mods are installed. All defa
 | `enchantedTensura` | `true` | [enchanted_tensura](Enchanted-Integration) | Enchanted, Tensura |
 | `vampirismEnchanted` | `true` | [vampirism_enchanted](Enchanted-Integration) | Vampirism, Enchanted |
 | `vampirismTensura` | `true` | [vampirism_tensura](Tensura-Integration#vampirism-and-tensura-part-vampirism_tensura) | Vampirism, Tensura |
-| `species` | `true` | species (all the species pages) | Vampirism, Enchanted, and the vampirismEnchanted part |
+| `speciesRites` | `true` | species rites (every rite of the species, the witch altar bonus and siphoning, the coven circle) | Vampirism, Enchanted, and the species part |
+| `species` | `true` | species (all the species pages) | Vampirism |
+| `enchantedCurses` | `true` | [enchanted_curses](Enchanted-Integration) (the Curses of Insanity and Susceptibility, the Sun and Silver poppets) | Enchanted |
 | `speciesTensura` | `true` | [species_tensura](Tensura-Integration#the-species-layer-part-species_tensura) | Vampirism, Enchanted, Tensura, and the species part |
-| `artifacts` | `true` | artifacts ([items](Items-And-Blocks)) | Vampirism, Enchanted, and the vampirismEnchanted part |
+| `artifacts` | `true` | artifacts ([items](Items-And-Blocks)) | Vampirism (the rites also need Enchanted) |
 | `hud` | `true` | [hud](Ability-HUD) | none (Tensura, Vampirism and Werewolves are optional extras) |
 | `celestials` | `true` | [celestials](Enhanced-Celestials) | none (Enhanced Celestials 2 is optional; without it the part does nothing) |
 
@@ -60,7 +62,7 @@ All under `[species]`.
 | Key | Default | Range | Does |
 |---|---|---|---|
 | `max_originals_per_world` | `0` | 0 to 10000 | How many Originals (Original and Original hybrid) the world allows. **0 = unlimited.** Counts Originals who no longer log in. |
-| `transition_ticks` | `24000` | 20 to 24,000,000 | Play time a werewolf has to drink Doppelgänger Blood after dying with Original's Blood, in ticks. The same time a player has in the turning to drink human blood. |
+| `transition_ticks` | `24000` | 20 to 24,000,000 | Play time a werewolf has to drink Doppelgänger Blood after dying with Original-hybrid Vampire Blood in them, in ticks. The same time a player has in the turning to drink human blood. |
 | `bite_vampire_cost` | `1` | 0 to 20 | How much of their own blood a vampire loses when biting a vampire (a bite on a vampire never feeds). |
 | `bottle_blood_cooldown_seconds` | `60` | 1 to 3600 | Seconds before a vampire (not an Original or an Original hybrid) can use the **Bottle my blood** action again. |
 | `bottle_blood_health_cost` | `3.0` | 0 to 19 | Health the **Bottle my blood** action costs. It never kills: at or below the cost it refuses. |
@@ -86,12 +88,15 @@ All under `[species]`.
 | `imprisonment_ring_max_radius` | `8` | 2 to 16 | The mountain ash circle of the Imprisoned rite must close within this many blocks. |
 | `imprisonment_rite_seconds` | `30` | 5 to 300 | How long the Original must stay trapped. |
 | `latent_gene_chance` | `0.15` | 0.0 to 1.0 | Chance that a player carries the hidden werewolf gene, rolled **once at first login**. Changing it does not re-roll players who already logged in. |
+| `ripper_enabled` | `true` | | The hidden [Ripper gene](Vampires-And-Originals#the-ripper-gene). Off: nobody is rolled, woken or affected, nobody is told, and what players already carry stays saved. |
+| `ripper_base_chance` | `0.05` | 0.0 to 1.0 | Chance that someone who turns into a plain vampire, Augustine, heretic, hybrid or tribrid (never an Original) carries the Ripper gene, rolled **once**. Changing it does not re-roll anyone already rolled. |
+| `ripper_sire_chance` | `0.5` | 0.0 to 1.0 | The same chance when the sire carries the gene. A Ripper sire never lowers the odds: the higher of this and `ripper_base_chance` is used. |
 | `doppelganger_gene_chance` | `0.05` | 0.0 to 1.0 | Chance that a player carries the hidden doppelgänger gene, rolled **once** at the first login after it exists. Changing it does not re-roll players who were already rolled. It can sit next to the werewolf gene. |
 | `gene_visibility` | `discovered` | `discovered` or `always` | `discovered`: a player sees each gene as Unknown until the Rite of Lineage (Reveal), the Rite of Revelation, a Doppelgänger Blood rite with their taglock, a werewolf awakening, or (the doppelgänger gene) being hunted by Klaus finds it. `always`: a player always sees their own genes. Never shown to other players. |
 | `doppelganger_villager_chance` | `0.005` | 0.0 to 1.0 | Chance that a villager is a **doppelgänger**, rolled **once**, the first time the villager is loaded (new spawns, breeding, village villagers, and old villagers after the update). Unlimited per world. It looks and trades like any villager. |
 | `doppelganger_rite_taglock` | `doppelganger` | `doppelganger` or `human` | Whose taglock the Rite of Doppelgänger Blood accepts. `doppelganger`: a doppelgänger villager or a player with the gene. `human`: any human-like villager or player (the old behaviour). The owner must be nearby or online either way. |
 | `alpha_bite_death_chance` | `0.10` | 0.0 to 1.0 | Chance that an Alpha's bite **kills** the human instead of turning them. |
-| `hybrid_transition_blood` | `original_hybrid` | `original_hybrid` or `original` | Whose **Original's Blood** starts the hybrid transition. `original_hybrid`: only blood taken from an **Original hybrid** (as in the show). `original`: blood from any Original or Original hybrid. The bottle records its source's species when the rite fills it. A bottle made before this setting existed is accepted either way. A refused drink keeps the bottle and tells the player. |
+| `hybrid_transition_blood` | `original_hybrid` | `original_hybrid` or `original` | Whose **Vampire Blood** starts the hybrid transition. `original_hybrid`: only blood taken from an **Original hybrid** (as in the show). `original`: blood from any Original or Original hybrid. The bottle records its source's species when the rite fills it. A bottle made before this setting existed is accepted either way. Any other bottle does nothing to a werewolf and is used up. |
 | `lunar_eclipse_chance` | `0.03` | 0.0 to 1.0 | Chance that a full-moon night is a **lunar eclipse**: werewolves lose their form actions, rank perks and pack bonus until dawn. |
 
 ## artifacts: `supernaturalbloodlines-artifacts.toml`
@@ -110,7 +115,7 @@ All under `[artifacts]`.
 | `layers` | see below | `"SPECIES=skill,skill\|maxMagiculeBonus\|maxAuraBonus\|treatAsUndead"`. Bonuses are fractions (0.2 = +20%). `SPECIES` is a species name or `VAMPIRE` (a Vampirism vampire with no species). A skill without a namespace is a Tensura skill. **An entry replaces the default of the same key.** |
 | `rank_skills` | see below | `"RANK=skill,skill"` with RANK `ALPHA`, `TRUE_ALPHA` or `BORN_LEVEL5` (a born werewolf of level 5). Werewolves only. The race never changes; only skills this mod granted are taken back. An entry replaces the default of its key. |
 | `undead_treatment_enabled` | `true` | **Plainly:** on, a vampire takes **x3** holy damage from Tensura and gets Tensura's undead rules (infection immunity, Enervation from food); off, they take **x1.5** (the `tensura_holy_vs_vampire` setting) and none of those. Tensura treats a player whose layer says undead as undead (holy and light damage x3, holy exposure, infection immunity, Enervation on food...). A plain Vampirism vampire counts too, so `tensura_holy_vs_vampire` has no effect on it. **Off:** layers still grant skills and bonuses, and Tensura's undead and holy-exposure answers are "no" for **our apex races as well** (they are in Tensura's `tensura:undead` race tag through a data file, and a tag cannot carry a load condition in this NeoForge, so the answers are switched in code). A mod that reads that tag directly, or Tensura's `no_blood` race tag (which includes `#tensura:undead`; Tensura's glow-colour check reads it), still sees the apex races there. To take them out of the tag for good, add a datapack with `data/tensura/tags/manascore_race/races/undead.json` set to `"replace": true` and Tensura's own list: `tensura:ghoul`, `tensura:wight`, `tensura:wight_king`, `tensura:spirit_skeleton`, `tensura:divine_skeleton`. |
-| `apex_evolutions_enabled` | `true` | Offer the species' apex race in Tensura's evolution screen. Off: no apex option; species keep working. **If it differs between client and server, the client shows the option and the server silently refuses the pick** (nothing is logged). |
+| `apex_evolutions_enabled` | `true` | Offer the species' apex race in Tensura's evolution screen. Off: no apex option; species keep working. The server's value is sent to every client when they join and whenever it is saved, so the evolution screen offers exactly what the server accepts. |
 | `evolution_progress_multiplier` | `1.25` (1.0 to 10.0) | A player with a species gets this multiple of the EP Tensura credits them (**EP gain only**: evolution requirements are never touched). The name is old; the value is kept from earlier versions. Server side only. **1.0 turns it off.** |
 | `sire_subordinate_link_enabled` | `true` | A sired creature or player becomes the sire's Tensura subordinate. A sired player then cannot hurt the sire or the sire's other sired (one way); owner and sired count as allied; a demon lord sire's harvest festival gifts them. **Off:** no link is made or removed. |
 | `sire_naming_enabled` | `true` | Siring **names the sired player in Tensura automatically**, with their own current name (no new name). The sire pays Tensura's magicule cost, the sired gets Tensura's EP and stats, **never** a race evolution (LOW). `playerNaming=false` and the sired's own naming toggle do not block it. Tried at the link and at the next login of the sired or the sire (the sire must be online and able to pay). Needs `sire_subordinate_link_enabled`. Off: siring names nobody. |
@@ -281,7 +286,7 @@ All data a part ships (rites, recipes, loot, tags, EP, altar blocks) is loaded o
 | `ward_spoken_invites`, `ward_alert_owner`, `ward_use_claims` | `true`, `false`, `true` | | "Come in" and "get out" in chat; tell the owner "your ward was tested" (never who); ask Open Parties and Claims whether the ground may be built on. |
 | `locator_enabled`, `locator_tell_target` | `true` | | The Rites of the Locator and the compass's third mode; tell the one looked for. In `supernaturalbloodlines-species.toml`. |
 | `locator_minutes`, `locator_range`, `locator_blur` | `30`, `2000`, `32` | 1 to 1440, 0 to 30000000, 8 to 512 | How long a compass stays attuned; how far it finds (0 = the dimension); the width of the square the needle points at. |
-| `insanity_enabled`, `insanity_interval_seconds` | `true`, `30` | 1 to 3600 | In `supernaturalbloodlines-vampirism_enchanted.toml`: the Curse of Insanity, and the base time between hallucinations. |
+| `insanity_enabled`, `insanity_interval_seconds` | `true`, `30` | 1 to 3600 | In `supernaturalbloodlines-enchanted_curses.toml` (the `enchantedCurses` part): the Curse of Insanity, and the base time between hallucinations. |
 | `susceptibility_enabled`, `susceptibility_extra_percent`, `susceptibility_max_percent` | `true`, `25`, `200` | 0 to 100, 100 to 1000 | The Curse of Susceptibility: extra damage per strength level plus one, and the most damage taken in percent of normal. |
 
 ## groups: `supernaturalbloodlines-groups.toml`
@@ -364,3 +369,15 @@ All rows are under Groups in the operator-only Admin page (`supernaturalbloodlin
 | `curse_extends_enabled` | true | Extend the old curse rule to unmarked brothers |
 | `brotherhood_curse_hours` | 48 | New timed curse duration in real hours |
 | `kol_warning_enabled` | true | Warn the other fitting online brothers |
+
+### Multi-type groups (plan 20e)
+Also in `supernaturalbloodlines-groups.toml`, all on the Admin page under Groups.
+
+| Key | Default | What it does |
+|---|---|---|
+| `multi_type_groups` | true | Off: a group has only its main type (the saved set is kept and read again when this is switched on). |
+| `join_rules_enabled` | true | Off: anyone joins any group and nobody is released. Perks are still by member. |
+| `release_unfit_members` | true | Off: a member who fits no type stays, with no perks. Turn this off before upgrading a world with mixed groups. |
+| `release_grace_seconds` | 30 (0-3600) | How long a member must fit nothing before they are released. |
+| `coven_npcs_enabled` | true | Off: no Tensura subordinate joins a coven, and those that did are released. |
+| `circle_npcs_per_member` | 1 (0-4) | Coven subordinates per linked witch that count toward a circle's potency and tier. 0 = none. |

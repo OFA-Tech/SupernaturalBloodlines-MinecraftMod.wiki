@@ -8,9 +8,9 @@ Every item and block this mod adds, with its in-game name, what it does and how 
 
 | In-game name | What it does | How to get it |
 |---|---|---|
-| **Original's Blood** | Drink it (32 ticks, stacks to 16): gives the `Original's Blood` effect for 5 minutes. A werewolf who dies with it in them starts the [hybrid transition](Hybrids-And-Original-Hybrids#the-transition). Remembers whose blood it is. You get a glass bottle back. | Rite of Original's Blood (an Original on the circle) |
+| **Vampire Blood** | The one bottle of vampire blood (32 ticks, stacks to 16, a glass bottle back). Its tooltip is only its name: nothing on it says whose blood it is or what kind, and a bottle that is not sealed with a source is common vampire blood. What a drink does depends on who drinks and on what the blood is (see [Vampires and Originals](Vampires-And-Originals#vampire-blood)): a human is marked (an Original's or an Original hybrid's blood also names the pending sire), a werewolf who dies with Original-hybrid blood in them starts the [hybrid transition](Hybrids-And-Original-Hybrids#the-transition), and blood of a hybrid kind cures werewolf venom. Old Original's Blood and Hybrid's Blood in a world turn into it by themselves. | Rite of Original's Blood (an Original on the circle), Rite of Hybrid's Blood (a hybrid type on the circle; needs Werewolves), Bottle my blood, an NPC Original's drop, Klaus. Needs Vampirism and Enchanted (the species part). |
 | **Doppelgänger Blood** | Drink it during a stable hybrid transition to complete it. Only usable then. | Rite of Doppelgänger Blood (needs Werewolves) |
-| **Hybrid's Blood** | Drink it only while poisoned with werewolf venom: cures the venom. | Rite of Hybrid's Blood (a hybrid type on the circle; needs Werewolves) |
+| *Hybrid's Blood* | No longer a separate item: the Rite of Hybrid's Blood fills a **Vampire Blood** sealed with a hybrid kind, and any such bottle cures werewolf venom. | |
 | **Sire's Blood** | Bound to the one you hit (tooltip "Blood of <name>"). Ingredient of the [Rite of Severance](Rite-Of-Severance); only the blood of the target's own sire works. Can't be drunk. Stack size 1. | Hit a player or creature in melee with a **silver blade** while holding a **Glass Bottle in your off hand** (the bottle is used up) |
 | **Silver Dagger** | A small silver blade (iron-tier sword, +1 attack, speed -1.8) for taking Sire's Blood. Any item in `#supernaturalbloodlines:silver_blades` works: also Werewolves' silver sword and Tensura's silver swords and katanas. | Craft: a silver ingot (`#supernaturalbloodlines:silver_ingots`: Werewolves', Tensura's or any `#c:ingots/silver`) over a Stick. Not craftable with no silver mod at all. |
 | **Moonstone** | Ingredient of the Rite of the Moon and of Rite of Lineage (Awaken). | Craft: Amethyst Shard + Silver Ingot (Werewolves), shapeless |
@@ -24,7 +24,7 @@ Status effects of this part: **Shocked** (Slowness I, no natural regeneration, n
 
 ## Rings and wards
 
-Part `artifacts`. Rings sit in a **Curios `ring` slot** if Curios is installed, or **anywhere in your inventory** (hotbar, armor, offhand) if not. Curios is optional. All the rings are bound to **one player** by their rite; a ring bound to someone else, or unbound, does nothing. A ring's tooltip says "Bound to X" or "Not bound to anyone". Rings cannot be rebound. With Curios, a worn ring is drawn on your arm (a thin silver band with a stone: lapis for the Sun Ring, kyanite for the Moon Ring, onyx for the Resurrection Ring). Curios gives the ring slot one place unless your pack makes it bigger, so the ring shows on the right arm; a second slot shows on the left.
+Part `artifacts`. Rings sit in an **Accessories slot** if Accessories is installed, a **Curios `ring` slot** if Curios is, or **anywhere in your inventory** (hotbar, armor, offhand). Both slot mods are optional; every artifact is read from all three places. All the rings are bound to **one player** by their rite; a ring bound to someone else, or unbound, does nothing. A ring's tooltip says "Bound to X" or "Not bound to anyone". Rings cannot be rebound. With Curios, a worn ring is drawn on your arm (a thin silver band with a stone: lapis for the Sun Ring, kyanite for the Moon Ring, onyx for the Resurrection Ring). Curios gives the ring slot one place unless your pack makes it bigger, so the ring shows on the right arm; a second slot shows on the left.
 
 | In-game name | What it does | How to get it |
 |---|---|---|
@@ -32,7 +32,7 @@ Part `artifacts`. Rings sit in a **Curios `ring` slot** if Curios is installed, 
 | **Moon Ring** | Moon control for a **werewolf**: skips the forced full-moon shift. Half forms at will, full forms from Werewolves level 8. Needs Werewolves. | Craft: 4 Silver Ingots around an Amethyst Shard, then bind with the **Ward of the Moon** |
 | **Resurrection Ring** | For a **human-side** player (not a vampire or werewolf): a death caused by a **supernatural attacker** is cancelled, **3 charges**: full health and Regeneration II for 10 s. Tooltip shows "Charges: N". An empty ring does nothing. Deaths that Vampirism, the Original rules or a Totem already saved cost no charge. | **Ward of Return** (rite, no crafting) |
 
-> **Release check pending:** with the ring in an **Accessories** slot (the OFA pack), the charge may be taken from a copy, so the ring could keep reviving. See [Known limits](Known-Limits).
+> In an **Accessories** slot the charge is taken from the ring in the slot itself, as with Curios (pinned by a GameTest). Not yet checked in a real client of the OFA pack; see [Known limits](Known-Limits).
 
 ## Clan Charter (part `species`)
 | In-game name | What it does | How to get it |
@@ -43,7 +43,7 @@ Part `artifacts`. Rings sit in a **Curios `ring` slot** if Curios is installed, 
 
 | In-game name | What it does | How to get it |
 |---|---|---|
-| Klaus's Blood | Drink it (32 ticks, stacks to 16, glass bottle back). Counts as the blood of an Original hybrid under either `hybrid_transition_blood`: a werewolf who dies with its effect starts the [hybrid transition](Hybrids-And-Original-Hybrids#the-transition) in Klaus's line. Also cures werewolf venom, like Hybrid's Blood. | Dropped by Klaus the first time he is brought down. |
+| Klaus's Blood | A legacy item. With the species part on, Klaus drops a **Vampire Blood** sealed with him (an Original hybrid's, so it starts the [hybrid transition](Hybrids-And-Original-Hybrids#the-transition) under either `hybrid_transition_blood`, and cures venom), and an old Klaus's Blood turns into one the first time you carry, open or use it. It has no tooltip and is hidden from recipe viewers. (The bosses part needs the species part, so it never exists without Vampire Blood.) | Dropped by Klaus the first time he is brought down. |
 | The Elixir | Carry it (it does nothing in the hand): you come back from your next death that is not a line death, `/kill`, the white oak end of an Original, a death that is part of turning into something (vampire blood in your veins, an unstable hybrid transition) or the void, once, with half your health. A death the Resurrection Ring would save is left to the ring. Elijah's reward. |
 | Kol's Grimoire | Right-click to read it, once: 5 skill points (a setting) into your one pool. A read one is the key of the Rite of Cloaking, which only a witch type can work, and which gives it back. Kol's reward. |
 | Esther's Grimoire | Does nothing in the hand: the key of the Linking Spell (a witch-type rite), which always gives it back. Finn's reward. |
@@ -127,7 +127,7 @@ Other recipes with wolfsbane: Enchanted and Werewolves wolfsbane convert into ea
 |---|---|
 | `enchanted_tensura` | Condensed Magicule, Spirit Poppet |
 | `vampirism_enchanted` | Blood Stone, Sun Poppet, Silver Poppet |
-| `species` | Original's Blood, Doppelgänger Blood, Hybrid's Blood, Sire's Blood, Silver Dagger, Moonstone, Taser, White Oak items |
+| `species` | Vampire Blood, Doppelgänger Blood, Sire's Blood, Silver Dagger, Moonstone, Taser, White Oak items |
 | `artifacts` | rings, Vampire Compass, Hearing Device, White Oak Ash and Ash Dagger, The Cure, vervain, mountain ash, wolfsbane strains and wolf lichen |
 | `vampirism_tensura`, `species_tensura` | none (data and Tensura races only) |
 
