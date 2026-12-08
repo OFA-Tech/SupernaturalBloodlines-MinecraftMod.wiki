@@ -12,7 +12,7 @@ Every rite in this mod is an **Enchanted circle-magic rite**: you draw a chalk c
 ## What counts as a full moon
 
 - A **full moon** is the **night** of the full moon in the **Overworld**: moon phase 0, and the time of day after dusk (12786) and before dawn (23216), the window Werewolves uses. Noon of the full-moon day is not one. The Nether and the End never have one (their time stands still).
-- A **lunar eclipse** counts as a full moon for **every rite that needs one**, inside the same window. An eclipse happens on some full-moon nights (the server's `lunar_eclipse_chance`), or when an operator starts one with `/supernaturalbloodlines debug eclipse start`; it lasts until dawn.
+- A **lunar eclipse** counts as a full moon for **every rite that needs one**, inside the same window. An eclipse happens on some full-moon nights (the server's `lunar_eclipse_chance`), or when an operator starts one with `/supernaturalbloodlines admin debug eclipse start`; it lasts until dawn.
 - The rites that need a full moon: Alpha Trial, Immortality, Severance, the Frequency, the Rite of the Moon, the Valet Pike, the Silver Moon, and every evolution and mastery rite below Ultimate. The Ultimate ones need the eclipse itself.
 - Every rite that is worked "at night" (the Night Watch too) uses the same window: after 12786 and before 23216.
 - **Moonstone** is crafted from an amethyst shard and a Werewolves silver ingot, in any order. The Alpha Trial, the Rite of Lineage: Awaken, the Rite of the Moon and the werewolf brother rite take one.
@@ -29,9 +29,15 @@ Every rite in this mod is an **Enchanted circle-magic rite**: you draw a chalk c
 | [Rite of the Moon](#rite-of-the-moon) | medium | 15,000 | Werewolves | species |
 | [Rite of Ancestral Calling](#rite-of-ancestral-calling) | small | 4,000 | | species |
 | [Rite of the Five](#rite-of-the-five) | medium | 10,000 | | species |
+| [Rite of the Phoenix Sword](#hunter-rites-phoenix-sword-and-eight-lives) | medium | 25,000 | | speciesRites |
+| [Rite of Eight Lives](#hunter-rites-phoenix-sword-and-eight-lives) | medium | 40,000 | | speciesRites |
 | [Rite of Lineage (Reveal)](#rite-of-lineage) | small | 3,000 | Werewolves | species |
 | [Rite of Lineage (Awaken)](#rite-of-lineage) | medium | 9,000 | Werewolves | species |
 | [Rite of Revelation](#rite-of-revelation) | small | 1,000 | | species |
+| [Rite of Kindred Magic](#rites-that-give-a-gene) | medium | 9,000 | | species_rites |
+| [Rite of the Drained Vessel](#rites-that-give-a-gene) | medium | 6,000 | | species_rites |
+| [Rite of the Moonblood](#rites-that-give-a-gene) | medium | 8,000 | Werewolves | species_rites |
+| [Rite of the Old Blood](#rites-that-give-a-gene) | medium | 15,000 | | species_rites |
 | [Rite of Cleansing Blood](#species-and-cures) | medium | 4,000 | | vampirism_enchanted |
 | [Rite of the Silver Moon](#species-and-cures) | medium | 4,000 | Werewolves | vampirism_enchanted |
 | [Rite of Blood Offering](#altar-blocks) | small | 1,000 | | vampirism_enchanted |
@@ -97,7 +103,7 @@ Makes an **Original hybrid**, or breaks a hybrid's curse. See [Hybrids](Hybrids-
 
 ## Rite of Ancestral Calling
 
-Makes a witch (75%) or siphoner (25%). See [Witches and siphoners](Witches-And-Siphoners#how-to-become-one-rite-of-ancestral-calling).
+Makes a witch (75%) or siphoner (25%). See [Witches and siphoners](Witches-And-Siphoners#how-to-become-one-rite-of-ancestral-calling). **Genes are a bonus, never a lock:** with no Witch or Siphoner [gene](Werewolves-And-Packs#genes) the roll is as above; a carrier of the Witch gene is a witch for sure, a carrier of the Siphoner gene a siphoner for sure, and either gets 1 extra skill point. The rite gives and shows the matching gene to whoever it makes.
 
 | | |
 |---|---|
@@ -132,6 +138,28 @@ Small circle, 1,000 power, one **filled Taglock** (Enchanted) of the subject. It
 - It also tells the owner, in a message of its own, whether they carry the hidden [Ripper gene](Vampires-And-Originals#the-ripper-gene), but only if they were ever rolled for it (a human who has never been a vampire hears nothing about it). The Ripper gene is not one of the two genes on the Bloodline page.
 - The caster learns nothing except that the rite worked; with someone else's taglock only the owner gets the message.
 - Needs only the species part (not Werewolves).
+## Rites that give a gene
+
+Four rites give a hidden [gene](Werewolves-And-Packs#genes) to whoever stands on the centre. A gene is not a species: it changes what a rite or a death can do later, and the doppelgänger and the Ripper genes cannot be given. Each tells the subject, reveals the gene to them alone, and refuses with the ingredients back when the subject already carries it. Someone other than the caster on the centre must sneak to accept. They are sealed in the book until you become a witch (Kindred Magic), a witch type (Drained Vessel, Old Blood) or a werewolf (Moonblood).
+
+| Rite | Gene | Caster | Items | Power | Refuses |
+|---|---|---|---|---|---|
+| Kindred Magic | Witch | witch or tribrid | spirit of otherwhere, 4 amethyst shards, 2 diamonds | 9,000 | a Siphoner carrier |
+| the Drained Vessel | Siphoner | witch, siphoner, heretic or tribrid | spirit of otherwhere, 2 amethyst shards, 2 fermented spider eyes | 6,000 | a Witch carrier |
+| the Moonblood | werewolf (latent; it does not awaken it) | a werewolf | Sire's Blood of a werewolf who is online, 4 bones, 2 amethyst shards | 8,000 | |
+| the Old Blood | Vampire lineage | witch, siphoner, heretic or tribrid | a Vampire Blood sealed as an Original's (an Original, an Original hybrid, an NPC Original's drop), spirit of otherwhere, 6 amethyst shards, 4 diamonds | 15,000 | any other bottle ("This blood is not old enough."), an Original or Original hybrid subject, a carrier |
+
+All four use a medium circle with ritual chalk. The Old Blood is the rarest: it never says what kind a refused bottle was. A carrier of the Vampire lineage gene cannot be made an Original by the Rite of Immortality (the root of a line cannot descend from one), and a lineage tribrid's vampire side stays below an Original's.
+
+## Forcing a rite
+
+The rites that ask the one on the centre to sneak (Original's Blood, Hybrid's Blood, Lineage: Awaken and the four gene rites above) can also be **forced** on someone who cannot resist. Sneaking is still the willing way.
+
+- **Who:** another player on the centre who is not sneaking and is **down**, **desiccated**, at or under 30% of their health (`force_feed_health_limit`), or **inside a closed Mountain Ash ring**. PvP, friendly fire and claims must allow a blow from you, as for force-feeding blood. A healthy player, PvP off, or `forced_rites` off is the usual refusal: you hear "The rite would change nothing" and they are asked to sneak.
+- **Cost:** 1.5 times the rite's power (`forced_rite_cost_multiplier`).
+- **What they are told:** which rite was worked on them, never who cast it. You learn nothing about them from a refusal.
+- **NPC Originals:** a blood rite with a downed or desiccated NPC Original on the centre (and no player there) gives a bottle sealed as theirs (Klaus's as an Original hybrid's). Hybrid's Blood takes only Klaus's. The gene rites and Lineage work on players only.
+
 ## Rite of Purification
 
 | | |
@@ -221,7 +249,7 @@ Two rites that need a boss's reward as a key. The grimoire is **given back** whe
 | **Curse of Insanity** | anyone, with a taglock, a fermented spider eye and soul sand | Hallucinations every half minute or so. Needs Vampirism and Enchanted. |
 | **Curse of Susceptibility** | anyone, with a taglock, a vampire blood bottle and soul sand | 25% more damage taken per strength level plus one, never more than double. |
 
-The **ward** falls when its owner dies or becomes a vampire; invite people on the Path page (*Your ward*), with `/ward invite <player>`, or by saying "come in" (and "get out" to withdraw) near it. A ward never says what anybody is: every refusal is the same line. The **locator**'s needle spins the same way for every reason somebody cannot be found, and the one looked for is told "Somebody is looking for you." once. Both curses end when the target dies.
+The **ward** falls when its owner dies or becomes a vampire; invite people on the Path page (*Your ward*), with `/supernaturalbloodlines ward invite <player>`, or by saying "come in" (and "get out" to withdraw) near it. A ward never says what anybody is: every refusal is the same line. The **locator**'s needle spins the same way for every reason somebody cannot be found, and the one looked for is told "Somebody is looking for you." once. Both curses end when the target dies.
 
 
 ## Coven rites
@@ -236,3 +264,15 @@ Worked by a circle of linked witches (see [Groups](Groups#covens)); each is a ri
 | **Coven Sun Ring** | 3 | Forges a Sun Ring bound to the vampire at the centre, for half the power of the Ward of Daylight. |
 
 The **Rite of Mastery's Ultimate** needs a circle of seven (the setting `mastery_ultimate_circle`).
+
+## Hunter rites: Phoenix Sword and Eight Lives
+
+See [Hunters of the Five](Hunters-Of-The-Five#the-phoenix-sword).
+
+| | Phoenix Sword | Eight Lives |
+|---|---|---|
+| Circle, power | medium, **25,000** | medium, **40,000** |
+| Items | Phoenix Stone, 3 Iron Ingots, Blaze Rod, 4 Blaze Powder | 8 Phoenix Souls, Totem of Undying, Vervain Tea |
+| Who | the performer must be a Vampirism **hunter** | a **hunter of level 5 or more** with no lives yet on the centre (the caster if nobody; someone else sneaks to accept) |
+| Result | the sword appears above the circle | 8 lives |
+| Known to | hunters | hunters, witches, siphoners, tribrids |

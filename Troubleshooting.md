@@ -40,7 +40,7 @@ The player was on an **apex race**. ManasCore can't load a saved race that is no
 | "The one in the circle does not belong to the right faction for this rite." | the target must stand on the centre block and be in the faction the rite names |
 | "The rite would change nothing." | the target already has what the rite gives |
 | "The rite cannot take hold: the new faction would not accept them." | Vampirism or Werewolves refused the join (for example an undead Tensura race) |
-| "Your race cannot take a bloodline." | the Tensura race isn't human-like |
+| "Your race (Slime) cannot take a bloodline. Only human-like races can: ..." | the Tensura race isn't human-like and no race ahead of it on its line is (the message names your race). Evolve or rebirth into one, or an OP runs `/supernaturalbloodlines admin humanlike add <race>` |
 | "You already belong to a faction." / "You already carry a bloodline." | the target has a faction or a species |
 | "The world already has as many Originals as it allows." | `max_originals_per_world` |
 | "The Five are already complete." | `max_five` |
@@ -107,5 +107,5 @@ A part was switched off, or a mod it needs was removed. Unknown ids are dropped 
 - the mod version and the versions of Vampirism, Werewolves, Enchanted, Tensura, ManasCore and Curios, and NeoForge;
 - the `Part X: ...` lines from the log, and the config files;
 - what you did, and what you expected;
-- the output of `/supernaturalbloodlines debug get <player>` for the player (operators only);
+- the output of `/supernaturalbloodlines admin debug get <player>` for the player (operators only);
 - the relevant lines of `latest.log` (and the crash report if there is one).

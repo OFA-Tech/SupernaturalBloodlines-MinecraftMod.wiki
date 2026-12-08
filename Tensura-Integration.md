@@ -80,6 +80,8 @@ A Tensura undead or daemon race cannot be a hunter or a werewolf (see above). **
 
 Only players whose Tensura race is human-like can take a bloodline (R1). The `tensura:human_like` tag only has the five base races (human, dwarf, elf, merfolk, beastfolk), so this mod also accepts their evolved races (enlightened, saint, divine and so on, 15 more) and the apex races. A player with no Tensura race passes.
 
+**A race that evolves into a human-like one counts too** (setting `humanlike_by_evolution`, on by default): Lizardman (it becomes a Dragonewt), Ogre (a Kijin), Goblin (a Hobgoblin) and the oni, hobgoblin and dragonewt lines. A race whose line never reaches one stays refused: of the races you can start as, Slime, Orc, Giant, Harpy, Ghoul, Wight, Lesser Daemon and the addon races listed in `docs/parts/species_tensura.md`. The refusal names your race: "Your race (Slime) cannot take a bloodline. Only human-like races can: evolve or rebirth into one, or an admin can allow this race." An OP can allow a race for one world with `/supernaturalbloodlines admin humanlike add <race>` (or take one out with `remove`; a removed race is refused even if it evolves into a human-like one). The groups and "passes as human" (race forms) keep the old, stricter set.
+
 ## Ghouls (part `species_tensura`)
 
 A player who becomes a **Ghoul** (see [Vampires and Originals](Vampires-And-Originals#ghouls)) and whose Tensura race is exactly `tensura:human` shows the **Ghoul** race. When they finish the turning they become `tensura:vampire`; every other race (an elf, say) is kept throughout. While you are a Ghoul **no Tensura evolution goes through**: the evolution screen may seem to accept it, but your race doesn't change and chat says to complete your turning first. EP keeps adding up. Leaving the vampires sets a Ghoul back to human, like any cure.
@@ -175,6 +177,8 @@ See [Werewolves and packs](Werewolves-And-Packs) for the ranks.
 ## Feeding
 
 If you are a Vampirism vampire, Tensura's **vampire race ability** used on a creature (the race ability key, looking at it within 5 blocks) now also fills your **Vampirism blood**: 2 blood, taken from the creature's own blood (a drained creature gives nothing, and a creature without blood gives nothing). It works when you are thirsty even at full health, which Tensura alone would refuse because a vampire's food is never short. Everything else Tensura's ability does (the damage, the healing, bat mode) is unchanged. `tensura_feed_fills_blood = false` in `supernaturalbloodlines-hud.toml` turns it all off.
+
+Bite and Drain are linked (`bite_drain_link`, on by default): if you are a vampire, a hybrid, a tribrid or an Original and you already have Tensura's **Drain** skill (the species layer gives it to most of them; nothing gives it to you here), a bite that works also uses Drain on the same target, and using Drain on someone also bites them (Vampirism's own feeding for a vampire, our feed for a hybrid), once per feed and never in a loop. Every bite rule still holds: venom, turning, vervain, claims, desiccation, the Ripper and the gene kill. The damage adds (Drain 6, a hybrid's bite 2); blood and thirst come from the bite only.
 
 ## The vampire line and other factions
 
